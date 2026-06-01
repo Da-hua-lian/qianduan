@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Column Layout - Dark Background</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #1e1e1e;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .header p {
+            margin-top: 0.5rem;
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            padding: 1.5rem;
+            width: 15%;
+            min-width: 200px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar.left {
+            order: 1;
+        }
+
+        .sidebar.right {
+            order: 3;
+        }
+
+        .main-content {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            padding: 2rem;
+            flex: 1;
+            order: 2;
+            border: 1px solid #333;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .sidebar h2, .main-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #444;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar a {
+            color: #bb86fc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: #2d2d2d;
+            color: #d0a0ff;
+            transform: translateX(4px);
+        }
+
+        .main-content p {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #cccccc;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: #252525;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid #3a3a3a;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            color: #82b1ff;
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #b0b0b0;
+        }
+
+        .footer {
+            background-color: #1e1e1e;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            margin-top: auto;
+            color: #888;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .sidebar.left, .sidebar.right {
+                order: initial;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Three Column Dashboard</h1>
+        <p>Dark theme layout with left and right sidebars, wide main content area</p>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar left">
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Analytics</a></li>
+                <li><a href="#">Reports</a></li>
+                <li><a href="#">Settings</a></li>
+                <li><a href="#">Users</a></li>
+                <li><a href="#">Logs</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>Main Content Area</h2>
+            <p>This is the primary content section with a wider width. The layout uses a flexible three-column design with dark background colors for better visual hierarchy and reduced eye strain.</p>
+            <p>You can place charts, tables, or any other main content here. The sidebars provide space for navigation, filters, or supplementary information.</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Performance Metrics</h3>
+                    <p>Real-time data visualization and key performance indicators for monitoring system health.</p>
+                </div>
+                <div class="card">
+                    <h3>Recent Activity</h3>
+                    <p>Track user interactions, system events, and operational logs in chronological order.</p>
+                </div>
+                <div class="card">
+                    <h3>Notifications</h3>
+                    <p>Alerts, messages, and updates that require immediate attention or acknowledgement.</p>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar right">
+            <h2>Quick Actions</h2>
+            <ul>
+                <li><a href="#">New Report</a></li>
+                <li><a href="#">Export Data</a></li>
+                <li><a href="#">Add User</a></li>
+                <li><a href="#">Schedule Task</a></li>
+                <li><a href="#">System Health</a></li>
+            </ul>
+
+            <h2 style="margin-top: 2rem;">Filters</h2>
+            <ul>
+                <li><a href="#">Today</a></li>
+                <li><a href="#">This Week</a></li>
+                <li><a href="#">This Month</a></li>
+                <li><a href="#">Custom Range</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Three Column Layout. Designed for modern web applications with dark theme.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Resize the window to see responsive behavior.</p>
+    </footer>
+</body>
+</html>
